@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Cadastro Simples</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-surface: #111827;
+      --bg-elevated: #1f2937;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-input: #374151;
+      --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
+      --primary-soft: rgba(139, 92, 246, 0.16);
+      --accent-link: #a78bfa;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --radius: 14px;
+      --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(124, 58, 237, 0.12), transparent 45%),
+        var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--primary);
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--accent-link);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #c4b5fd;
+      text-decoration: underline;
+    }
+
+    .btn-almoxarifado {
+      width: auto;
+      margin-top: 0;
+      padding: 9px 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px -8px rgba(124, 58, 237, 0.65);
+      transition: filter 0.2s, transform 0.12s;
+    }
+
+    .btn-almoxarifado:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-almoxarifado:active {
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #formUsuario {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-input);
+      border-radius: 9px;
+      font-size: 14.5px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input::placeholder {
+      color: #6b7280;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.24);
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px 18px;
+      margin-top: 6px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 20px -8px rgba(124, 58, 237, 0.65);
+      transition: filter 0.2s, transform 0.12s;
+    }
+
+    button[type="submit"]:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(0);
+    }
+
+    .divider {
+      margin: 26px 0;
+      border: none;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #listaUsuarios {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .user-login {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .setor-badge {
+      background: var(--primary-soft);
+      color: #ddd6fe;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      padding: 18px 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="top-nav">
+      <a href="index.html" class="back-link">← Voltar para o Login</a>
+
+      <button type="button" class="btn-almoxarifado" onclick="window.location.href='almoxarifado.html'">
+        📦 Acessar Almoxarifado
+      </button>
+    </div>
+
+    <h2>👤 Cadastrar Usuário</h2>
+
+    <form id="formUsuario">
+      <div class="form-group">
+        <label for="usuario">Nome de Usuário (Login)</label>
+        <input type="text" id="usuario" placeholder="Ex: joao.triagem" autocomplete="off" required>
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" placeholder="Digite uma senha" required>
+      </div>
+
+      <div class="form-group">
+        <label for="tipo">Setor</label>
+        <select id="tipo" required>
+          <option value="">Selecione o Setor</option>
+          <option value="atendimento">Atendimento</option>
+          <option value="triagem">Triagem</option>
+          <option value="medico">Médico</option>
+          <option value="almoxarifado">Almoxarifado</option>
+        </select>
+      </div>
+
+      <button type="submit">Cadastrar Usuário</button>
+    </form>
+
+    <hr class="divider">
+
+    <h3>📋 Usuários Cadastrados</h3>
+    <div id="listaUsuarios"></div>
+  </div>
+
+  <script>
+    document.getElementById("formUsuario").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const usuario = document.getElementById("usuario").value.trim();
+      const senha = document.getElementById("senha").value;
+      const tipo = document.getElementById("tipo").value;
+
+      fetch("/usuarios", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ usuario, senha, tipo })
+      })
+        .then(res => res.json())
+        .then(dados => {
+          if (dados.erro) {
+            alert("Erro: " + dados.erro);
+          } else {
+            alert("Usuário cadastrado com sucesso!");
+            document.getElementById("formUsuario").reset();
+            carregarUsuarios();
+          }
+        })
+        .catch(() => {
+          alert("Erro ao conectar ao servidor.");
+        });
+    });
+
+    function carregarUsuarios() {
+      fetch("/usuarios")
+        .then(res => res.json())
+        .then(usuarios => {
+          const div = document.getElementById("listaUsuarios");
+          div.innerHTML = "";
+
+          if (!usuarios || usuarios.length === 0) {
+            div.innerHTML = `<div class="empty-msg">Nenhum usuário cadastrado até o momento.</div>`;
+            return;
+          }
+
+          usuarios.forEach(u => {
+            div.innerHTML += `
+              <div class="card">
+                <span><b>Usuário:</b> <span class="user-login">${u.usuario}</span></span>
+                <span class="setor-badge">${u.tipo}</span>
+              </div>
+            `;
+          });
+        })
+        .catch(() => {
+          document.getElementById("listaUsuarios").innerHTML =
+            `<div class="empty-msg">Não foi possível carregar os usuários.</div>`;
+        });
+    }
+
+    carregarUsuarios();
+  </script>
+
+</body>
+
+</html>

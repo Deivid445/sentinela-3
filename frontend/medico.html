@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Médico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #eef2f6;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --ink-muted: #64748b;
+      --line: #dbe3ec;
+      --teal: #0f766e;
+      --teal-hover: #115e59;
+      --teal-soft: #f0fdfa;
+      --tv-green: #15803d;
+      --tv-green-hover: #166534;
+      --tv-cyan: #0369a1;
+      --tv-cyan-hover: #075985;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --safe: #16a34a;
+      --safe-bg: #f0fdf4;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .top-bar h2 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .consultorio-input {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--teal-soft);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid #99f6e4;
+    }
+
+    .consultorio-input label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .consultorio-input input {
+      width: 62px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border: 1px solid #5eead4;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .consultorio-input span {
+      color: var(--ink-muted);
+      font-size: 12px;
+    }
+
+    .btn-abrir-tv {
+      background: var(--tv-cyan);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-abrir-tv:hover { background: var(--tv-cyan-hover); }
+    .btn-abrir-tv:active { transform: scale(0.99); }
+
+    /* Grade principal: Fila à esquerda | Consulta à direita */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Cards de triagem */
+    #triagens {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--teal);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .card p b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Badges de risco */
+    .vermelho, .amarelo, .verde {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .vermelho {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .amarelo {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid #fde68a;
+    }
+
+    .verde {
+      background: var(--safe-bg);
+      color: var(--safe);
+      border: 1px solid #bbf7d0;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .btn-atender {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-atender:hover { background: var(--teal-hover); }
+
+    .btn-tv {
+      background: var(--tv-green);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-tv:hover { background: var(--tv-green-hover); }
+
+    /* Formulário de consulta */
+    .consulta-panel {
+      position: sticky;
+      top: 24px;
+    }
+
+    @media (max-width: 920px) {
+      .consulta-panel {
+        position: static;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[readonly] {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .btn-salvar {
+      width: 100%;
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 9px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-salvar:hover { background: var(--teal-hover); }
+    .btn-salvar:active { transform: scale(0.99); }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Cabeçalho com consultório e botão da TV -->
+  <div class="top-bar">
+    <h2>🩺 Painel Médico</h2>
+
+    <div class="top-controls">
+      <div class="consultorio-input">
+        <label for="consultorio-num">Meu Consultório:</label>
+        <input type="text" id="consultorio-num" value="01">
+        <span>Exibido na TV ao chamar</span>
+      </div>
+
+      <button type="button" class="btn-abrir-tv" onclick="window.open('tv.html','_blank')">
+        📺 Abrir Tela da TV
+      </button>
+    </div>
+  </div>
+
+  <div class="workspace">
+
+    <!-- Fila de triagens -->
+    <section class="panel">
+      <div class="panel-title">
+        <span>Pacientes Aguardando</span>
+      </div>
+      <div id="triagens"></div>
+    </section>
+
+    <!-- Formulário de consulta -->
+    <section class="panel consulta-panel">
+      <div class="panel-title">
+        <span>Consulta</span>
+      </div>
+
+      <div class="form-group">
+        <label for="paciente">Paciente selecionado</label>
+        <input id="paciente" placeholder="Selecione um paciente em Atender" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="diagnostico">Diagnóstico</label>
+        <input id="diagnostico" placeholder="Ex: Infecção de vias aéreas">
+      </div>
+
+      <div class="form-group">
+        <label for="medicacao">Medicação</label>
+        <select id="medicacao">
+          <option value="">Selecione a medicação</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="obs">Observações</label>
+        <textarea id="obs" placeholder="Observações e conduta médica"></textarea>
+      </div>
+
+      <button type="button" class="btn-salvar" onclick="salvar()">Salvar Consulta</button>
+    </section>
+
+  </div>
+
+</div>
+
+<script>
+
+let triagensCarregadas = [];
+
+function carregar() {
+  fetch("/triagens")
+    .then(r => r.json())
+    .then(data => {
+      triagensCarregadas = data;
+
+      const div = document.getElementById("triagens");
+      div.innerHTML = "";
+
+      if (data.length === 0) {
+        div.innerHTML = "<p style='color:#64748b; text-align:center; padding:24px;'>Nenhum paciente na fila.</p>";
+        return;
+      }
+
+      data.forEach((t, index) => {
+        const riscoClasse = ["vermelho", "amarelo", "verde"].includes(t.risco) ? t.risco : "verde";
+        const nomeEncoded = encodeURIComponent(t.nome || "");
+        div.innerHTML += `
+          <div class="card">
+            <div class="card-top">
+              <h3>${t.nome}</h3>
+              <span class="${riscoClasse}">${t.risco || "verde"}</span>
+            </div>
+            <p><b>Sintoma:</b> ${t.sintoma || "Não informado"}</p>
+            <p><b>Temperatura:</b> ${t.temperatura || "Não informada"}°C</p>
+            <p><b>Alergia:</b> ${t.alergia || "Nenhuma"}</p>
+            <p><b>Observação:</b> ${t.observacao || "Nenhuma"}</p>
+            <div class="card-actions">
+              <button type="button" class="btn-atender" onclick="selecionar(${index})">Atender</button>
+              <button type="button" class="btn-tv" onclick="chamarNaTV('${nomeEncoded}')">📺 Chamar na TV</button>
+            </div>
+          </div>
+        `;
+      });
+    });
+}
+
+function chamarNaTV(nomeEncoded) {
+  const nome = decodeURIComponent(nomeEncoded);
+  const consultorio = document.getElementById("consultorio-num").value || "01";
+  fetch("/tv/chamar", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      localTipo: "CONSULTÓRIO",
+      localNumero: consultorio,
+      paciente: nome
+    })
+  })
+  .then(r => r.json())
+  .then(() => {
+    alert("✅ " + nome + " foi chamado na TV para o Consultório " + consultorio + "!");
+  });
+}
+
+function selecionar(index) {
+  const t = triagensCarregadas[index];
+  document.getElementById("paciente").value = t.nome;
+  document.getElementById("obs").value = t.observacao || "";
+
+  if (t.alergia && t.alergia !== "Nenhuma") {
+    alert("⚠️ Paciente possui alergia: " + t.alergia);
+  }
+}
+
+function carregarMedicacoes() {
+  fetch("/lista-medicacoes")
+    .then(r => r.json())
+    .then(data => {
+      const select = document.getElementById("medicacao");
+      select.innerHTML = `<option value="">Selecione a medicação</option>`;
+
+      if (data.length === 0) {
+        select.innerHTML += `<option disabled>⚠️ Nenhuma medicação disponível em estoque</option>`;
+        return;
+      }
+
+      data.forEach(med => {
+        const option = document.createElement("option");
+        const nome = med.nome || med;
+        const qtd = med.quantidade !== undefined ? med.quantidade : null;
+
+        option.value = nome;
+
+        if (qtd !== null) {
+          let badge = "";
+          if (qtd === 0) { badge = " 🚫 Esgotado"; option.disabled = true; }
+          else if (qtd <= 5) badge = ` 🔴 (${qtd} restantes)`;
+          else if (qtd <= 10) badge = ` 🟡 (${qtd} restantes)`;
+          else badge = ` 🟢 (${qtd} em estoque)`;
+          option.textContent = nome + badge;
+        } else {
+          option.textContent = nome;
+        }
+
+        select.appendChild(option);
+      });
+    })
+    .catch(() => {
+      const select = document.getElementById("medicacao");
+      select.innerHTML = `<option disabled>❌ Erro ao carregar medicações</option>`;
+    });
+}
+
+function salvar() {
+  const paciente = document.getElementById("paciente").value;
+  const diagnostico = document.getElementById("diagnostico").value;
+  const medicacao = document.getElementById("medicacao").value;
+  const obs = document.getElementById("obs").value;
+
+  if (!paciente) { alert("Selecione um paciente clicando em Atender."); return; }
+  if (!medicacao) { alert("Selecione uma medicação."); return; }
+
+  fetch("/consulta", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ paciente, diagnostico, medicacao, obs })
+  })
+  .then(r => r.json())
+  .then(() => {
+    alert("Consulta salva");
+    document.getElementById("diagnostico").value = "";
+    document.getElementById("medicacao").value = "";
+    document.getElementById("obs").value = "";
+  });
+}
+
+carregar();
+carregarMedicacoes();
+
+setInterval(carregar, 10000);
+
+</script>
+
+</body>
+</html>

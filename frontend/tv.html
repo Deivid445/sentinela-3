@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mídia Indoor - Painel de Chamadas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-screen: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-highlight: #ffffff;
+      --primary-blue: #0284c7;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dark: #0f172a;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #1e293b, #090d16);
+      color: var(--text-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      padding: 2.5vh 2.5vw;
+    }
+
+    .tv-container {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      gap: 24px;
+    }
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      width: 34%;
+      gap: 24px;
+    }
+
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      width: 66%;
+      gap: 24px;
+    }
+
+    .box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .box-title {
+      color: var(--accent-cyan);
+      font-size: 1.4vw;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    /* Painel esquerdo - Local (Guichê ou Consultório) */
+    .local-box {
+      flex: 1.1;
+      background: linear-gradient(145deg, #0284c7, #0369a1);
+      border: none;
+    }
+
+    .local-box .box-title {
+      background: rgba(0, 0, 0, 0.25);
+      color: #ffffff;
+      padding: 8px 24px;
+      border-radius: 999px;
+      font-size: 1.5vw;
+      margin-bottom: 16px;
+    }
+
+    .local-number {
+      color: #ffffff;
+      font-size: 8.5vw;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Histórico */
+    .history-box {
+      flex: 1.2;
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+
+    .history-box .box-title {
+      font-size: 1.3vw;
+      text-align: left;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border-subtle);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .history-box .box-title::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+    }
+
+    #history-list {
+      list-style: none;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #history-list li {
+      background: rgba(15, 23, 42, 0.6);
+      border-left: 4px solid var(--accent-cyan);
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: var(--text-light);
+      font-size: 1.35vw;
+      font-weight: 600;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #history-list li:first-child {
+      opacity: 0.95;
+    }
+
+    #history-list li:nth-child(n+2) {
+      opacity: 0.7;
+    }
+
+    /* Painel direito - Nome do Paciente (Alto Contraste) */
+    .patient-box {
+      flex: 3;
+      background-color: var(--bg-card-highlight);
+      border-top: 10px solid var(--primary-blue);
+    }
+
+    .patient-box .box-title {
+      color: var(--primary-blue);
+      background: #e0f2fe;
+      padding: 8px 28px;
+      border-radius: 999px;
+      font-size: 1.6vw;
+      margin-bottom: 24px;
+    }
+
+    .patient-name {
+      color: var(--text-dark);
+      font-size: 5.8vw;
+      font-weight: 800;
+      line-height: 1.15;
+      word-break: break-word;
+      max-width: 95%;
+    }
+
+    /* Logo / Rodapé */
+    .logo-box {
+      flex: 0.85;
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 20px 36px;
+      background: rgba(30, 41, 59, 0.85);
+    }
+
+    .logo-text {
+      color: var(--text-light);
+      font-size: 2.2vw;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .clock-display {
+      font-size: 2.2vw;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      font-variant-numeric: tabular-nums;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 10px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Animação moderna quando chama novo paciente */
+    @keyframes pulse-call {
+      0% {
+        box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.85);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 28px rgba(2, 132, 199, 0);
+        transform: scale(1.015);
+        background-color: #f0f9ff;
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(2, 132, 199, 0);
+        transform: scale(1);
+      }
+    }
+
+    .flash {
+      animation: pulse-call 0.8s ease-out 3;
+    }
+  </style>
+</head>
+<body>
+
+<div class="tv-container">
+  <div class="left-panel">
+    <div class="box local-box">
+      <div class="box-title" id="local-tipo">GUICHÊ</div>
+      <div class="local-number" id="local-numero">--</div>
+    </div>
+
+    <div class="box history-box">
+      <div class="box-title">ÚLTIMAS CHAMADAS</div>
+      <ul id="history-list"></ul>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="box patient-box">
+      <div class="box-title">PACIENTE</div>
+      <div class="patient-name" id="patient-name">AGUARDANDO...</div>
+    </div>
+
+    <div class="box logo-box">
+      <div class="logo-text">🏥 Sistema Hospitalar</div>
+      <div class="clock-display" id="relogio">--:--</div>
+    </div>
+  </div>
+</div>
+
+<script>
+let ultimoId = null;
+
+// Atualiza o relógio na tela da TV
+function atualizarRelogio() {
+  const agora = new Date();
+  const horas = String(agora.getHours()).padStart(2, '0');
+  const minutos = String(agora.getMinutes()).padStart(2, '0');
+  document.getElementById("relogio").innerText = `${horas}:${minutos}`;
+}
+atualizarRelogio();
+setInterval(atualizarRelogio, 10000);
+
+// Função para buscar a chamada atual e o histórico da TV em tempo real
+function atualizar() {
+  fetch("/tv/chamada")
+    .then(r => r.json())
+    .then(data => {
+      const chamada = data.chamada;
+      const historico = data.historico || [];
+
+      if (chamada) {
+        document.getElementById("local-tipo").innerText = chamada.localTipo || "GUICHÊ";
+        document.getElementById("local-numero").innerText = chamada.localNumero || "--";
+        document.getElementById("patient-name").innerText = chamada.paciente || "AGUARDANDO...";
+
+        // Animação visual quando há chamada nova
+        if (chamada.id !== ultimoId) {
+          ultimoId = chamada.id;
+          const patientBox = document.querySelector(".patient-box");
+          patientBox.classList.remove("flash");
+          void patientBox.offsetWidth; // reflow
+          patientBox.classList.add("flash");
+        }
+      }
+
+      // Histórico
+      const list = document.getElementById("history-list");
+      list.innerHTML = "";
+      historico.slice(0, 4).forEach(h => {
+        const li = document.createElement("li");
+        const tipo = h.localTipo ? h.localTipo.substring(0, 4) : "GUIC";
+        li.innerText = `${tipo}. ${h.localNumero} — ${h.paciente}`;
+        list.appendChild(li);
+      });
+    })
+    .catch(err => console.log("Erro ao buscar chamada:", err));
+}
+
+// Polling a cada 2 segundos
+atualizar();
+setInterval(atualizar, 2000);
+</script>
+
+</body>
+</html>
